@@ -1,0 +1,52 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import type { WPPost } from '../../types';
+// 1. getStaticPaths tells Astro which pages to generate.
+export async function getStaticPaths() {
+  const wpUrl = import.meta.env.WP_URL;
+  const response = await fetch(`${wpUrl}/wp-json/wp/v2/posts?_embed`);
+  const posts: WPPost[] = await response.json();
+// Return a list of all posts with their slug and the post data as props
+  return posts.map((post) => ({
+    params: { slug: post.slug }, // Generates the URL: /blog/my-post-slug
+    props: { post }, // Passes the full post data directly to the page
+  }));
+}
+
+interface Props {
+  post: WPPost;
+}
+// 2. Grab the post data passed from getStaticPaths
+const { post } = Astro.props;
+// 3. Extract the featured image URL if one was uploaded in WP
+const featuredImage = post._embedded?.['wp:featuredmedia']?.[0]?.source_url;
+---
+<Layout>
+  <main style="font-family: system-ui, sans-serif; max-width: 800px; margin: 0 auto; padding: 2rem; line-height: 1.6;">
+    
+    <p><a href="/">&larr; Back to all posts</a></p>
+    
+    <article>
+      <!-- Post Title -->
+      <h1 set:html={post.title.rendered} />
+      
+      <!-- Date -->
+      <p style="color: #666; font-size: 0.9rem;">
+        Published on: {new Date(post.date).toLocaleDateString()}
+      </p>
+
+      <!-- Featured Image (only renders if an image exists) -->
+      {featuredImage && (
+        <img 
+          src={featuredImage} 
+          alt={post.title.rendered} 
+          style="max-width: 100%; border-radius: 8px; margin: 1rem 0;" 
+        />
+      )}
+
+      <!-- Full Post Body Content from WordPress -->
+      <div class="post-content" set:html={post.content.rendered} />
+    </article>
+
+</main>
+</Layout>
