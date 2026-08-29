@@ -1,36 +1,32 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 
-// This area between the dashes is the "Component Script".
-// It runs entirely on the server during the build process.
+// 1. Fetch your posts directly from the high-speed local Content Layer
+const posts = await getCollection('posts');
 
-// 1. Pull the URL from our .env file
-const wpUrl = import.meta.env.WP_URL;
-
-// 2. Fetch the posts from the WordPress REST API
-const response = await fetch(`${wpUrl}/wp-json/wp/v2/posts?_embed`);
-const posts = await response.json();
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// 2. (Optional) Sort posts by date, descending (newest first)
+const sortedPosts = posts.sort((a, b) => 
+  new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+);
 ---
 
-
-<Layout>
+<Layout title="My Headless Blog">
 	<h1>My Headless Blog</h1>
     <hr />
 
-    {posts.map((post: any) => (
+    {sortedPosts.map((post) => (
       <article style="margin-bottom: 2rem;">
-        <!-- set:html is used because WP sends HTML entities for titles -->
-        <h2 set:html={post.title.rendered} />
+        <!-- In Content Collections, your custom properties live inside "data" -->
+        <h2 set:html={post.data.title} />
         
-        <!-- Render the excerpt -->
-        <div set:html={post.excerpt.rendered} />
-		<!-- Read More Link -->
-            <a href={`/blog/${post.slug}`} style="color: #0056b3; font-weight: bold;">
-              Read more &rarr;
-            </a>
+        <!-- Render the excerpt (optional field, see Part 2 below) -->
+        {post.data.excerpt && <div set:html={post.data.excerpt} />}
+        
+        <!-- Read More Link (uses post.id, which we mapped to post.slug) -->
+        <a href={`/blog/${post.id}`} style="color: #0056b3; font-weight: bold;">
+          Read more &rarr;
+        </a>
       </article>
     ))}
 </Layout>

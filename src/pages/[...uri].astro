@@ -1,0 +1,78 @@
+---
+// src/pages/[...uri].astro
+import Layout from '../layouts/Layout.astro';
+import { fetchWPGraphQL } from '../lib/wpgraphql';
+
+// 1. Tell Astro which static paths to generate
+export async function getStaticPaths() {
+  const ALL_URIS_QUERY = `
+    query GetAllUris {
+      pages(first: 100) {
+        nodes {
+          uri
+        }
+      }
+      posts(first: 100) {
+        nodes {
+          uri
+        }
+      }
+    }
+  `;
+
+  const response = await fetchWPGraphQL(ALL_URIS_QUERY);
+  
+  const pages = response?.pages?.nodes || [];
+  const posts = response?.posts?.nodes || [];
+  const allNodes = [...pages, ...posts];
+
+  return allNodes.map((node) => {
+    // Astro requires formatting the URI:
+    // - The homepage '/' must map to 'undefined' in Astro to generate index.html
+    // - Slashes at the start/end must be trimmed (e.g., '/about/' becomes 'about')
+    const formattedUri = node.uri === '/' ? undefined : node.uri.replace(/^\/|\/$/g, '');
+    
+    return {
+      params: { uri: formattedUri },
+      props: { wpUri: node.uri } // Pass the real WP URI down as a prop
+    };
+  });
+}
+
+// 2. Retrieve the actual WordPress URI passed from getStaticPaths
+const { wpUri } = Astro.props;
+
+// 3. Fetch details for this specific page using the WP URI
+const GET_PAGE_DATA = `
+  query GetPageData($uri: String!) {
+    nodeByUri(uri: $uri) {
+      ... on Page {
+        title
+        content
+        seo {
+          fullHead
+        }
+      }
+      ... on Post {
+        title
+        content
+        seo {
+          fullHead
+        }
+      }
+    }
+  }
+`;
+
+const data = await fetchWPGraphQL(GET_PAGE_DATA, { uri: wpUri });
+const page = data?.nodeByUri;
+
+if (!page) {
+  return Astro.redirect('/404');
+}
+---
+
+<Layout seoHead={page.seo?.fullHead}>
+  <h1>{page.title}</h1>
+  <article set:html={page.content} />
+</Layout>

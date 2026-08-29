@@ -1,0 +1,88 @@
+---
+// Header.astro
+---
+
+<!-- 
+  The core Tailwind classes used for the animation are:
+  - transition-transform: Tells CSS to animate transform changes
+  - duration-300: Makes the slide take 0.3 seconds (GeneratePress default speed)
+  - ease-in-out: Makes the animation start and end smoothly
+  - translate-y-0: The default state (fully visible)
+-->
+<header 
+  id="smart-header" 
+  class="fixed top-0 left-0 w-full bg-white shadow-md z-50 transition-transform duration-300 ease-in-out translate-y-0"
+>
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+    
+    <!-- Logo -->
+    <div class="text-xl font-bold text-gray-800">
+      <a href="/">MyBrand</a>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden sm:flex space-x-8 font-medium text-gray-600">
+      <a href="#" class="hover:text-gray-900 transition-colors">Home</a>
+      <a href="#" class="hover:text-gray-900 transition-colors">About</a>
+      <a href="#" class="hover:text-gray-900 transition-colors">Services</a>
+      <a href="#" class="hover:text-gray-900 transition-colors">Contact</a>
+    </nav>
+
+    <!-- Mobile Hamburger Menu (Visual only for demo) -->
+    <button class="sm:hidden p-2 text-gray-600 focus:outline-none">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+    
+  </div>
+</header>
+
+<script>
+  function initSmartHeader() {
+    const header = document.getElementById('smart-header');
+    if (!header) return;
+
+    let lastScrollY = window.scrollY;
+    let ticking = false; // Add a ticking flag
+    const scrollThreshold = 10; 
+
+    window.addEventListener('scroll', () => {
+      const currentScrollY = window.scrollY;
+      
+      // Throttle with requestAnimationFrame
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          
+          if (currentScrollY <= 0) {
+            header.classList.remove('-translate-y-full');
+            header.classList.add('translate-y-0');
+            lastScrollY = currentScrollY;
+          } else {
+            const scrollDifference = Math.abs(currentScrollY - lastScrollY);
+            
+            if (scrollDifference > scrollThreshold) {
+              if (currentScrollY > lastScrollY) {
+                // Scrolling down
+                header.classList.remove('translate-y-0');
+                header.classList.add('-translate-y-full');
+              } else {
+                // Scrolling up
+                header.classList.remove('-translate-y-full');
+                header.classList.add('translate-y-0');
+              }
+              lastScrollY = currentScrollY;
+            }
+          }
+          
+          ticking = false; // Reset the flag after calculations are done
+        });
+        
+        ticking = true; // Lock the function until the next frame
+      }
+    }, { passive: true });
+  }
+
+  initSmartHeader();
+  document.addEventListener('astro:page-load', initSmartHeader);
+</script>

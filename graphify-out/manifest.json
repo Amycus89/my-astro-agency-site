@@ -1,0 +1,107 @@
+{
+  "/Users/daniel/Developer/my-astro-agency-site/.vscode/extensions.json": {
+    "mtime": 1787843708.0,
+    "ast_hash": "3adedb22d082dbd1ebb00b75d21403aa",
+    "semantic_hash": "3adedb22d082dbd1ebb00b75d21403aa"
+  },
+  "/Users/daniel/Developer/my-astro-agency-site/.vscode/launch.json": {
+    "mtime": 1787843708.0,
+    "ast_hash": "60493763dcbc2d109e57da86d997602a",
+    "semantic_hash": "60493763dcbc2d109e57da86d997602a"
+  },
+  "/Users/daniel/Developer/my-astro-agency-site/astro.config.mjs": {
+    "mtime": 1787869511.8254359,
+    "ast_hash": "587a294a5ddda08529949ecb2763e9cd",
+    "semantic_hash": "587a294a5ddda08529949ecb2763e9cd"
+  },
+  "/Users/daniel/Developer/my-astro-agency-site/package.json": {
+    "mtime": 1787869576.6474907,
+    "ast_hash": "05aedb376bc3fbb963f7f12f4f905119",
+    "semantic_hash": "05aedb376bc3fbb963f7f12f4f905119"
+  },
+  "/Users/daniel/Developer/my-astro-agency-site/src/components/Footer.astro": {
+    "mtime": 1788034823.4889927,
+    "ast_hash": "e16b40291931f273970f61b7382b2307",
+    "semantic_hash": "e16b40291931f273970f61b7382b2307"
+  },
+  "/Users/daniel/Developer/my-astro-agency-site/src/components/Header.astro": {
+    "mtime": 1788023188.9377313,
+    "ast_hash": "6d7ac360ec82992eb2ea87938663d702",
+    "semantic_hash": "6d7ac360ec82992eb2ea87938663d702"
+  },
+  "/Users/daniel/Developer/my-astro-agency-site/src/components/Welcome.astro": {
+    "mtime": 1787843708.0,
+    "ast_hash": "a972b1762b47e5721711805517d64e4b",
+    "semantic_hash": "a972b1762b47e5721711805517d64e4b"
+  },
+  "/Users/daniel/Developer/my-astro-agency-site/src/content.config.ts": {
+    "mtime": 1788030283.061857,
+    "ast_hash": "cbff8c63c2cba1bb208255c5694fe805",
+    "semantic_hash": "cbff8c63c2cba1bb208255c5694fe805"
+  },
+  "/Users/daniel/Developer/my-astro-agency-site/src/layouts/Layout.astro": {
+    "mtime": 1788042563.9406788,
+    "ast_hash": "ab27779a6978ed2b7cf08ca4003fcd20",
+    "semantic_hash": "ab27779a6978ed2b7cf08ca4003fcd20"
+  },
+  "/Users/daniel/Developer/my-astro-agency-site/src/lib/wpgraphql.ts": {
+    "mtime": 1788030004.352254,
+    "ast_hash": "2121b80e4bacb7f95f16dbc7a24ff6aa",
+    "semantic_hash": "2121b80e4bacb7f95f16dbc7a24ff6aa"
+  },
+  "/Users/daniel/Developer/my-astro-agency-site/src/pages/[...uri].astro": {
+    "mtime": 1788041160.3058977,
+    "ast_hash": "3b4a0ef922abb8d6e956fc9a7c53a0f6",
+    "semantic_hash": "3b4a0ef922abb8d6e956fc9a7c53a0f6"
+  },
+  "/Users/daniel/Developer/my-astro-agency-site/src/pages/blog/[slug].astro": {
+    "mtime": 1788027072.0928497,
+    "ast_hash": "196dcd99b406469c759f4764230b87f3",
+    "semantic_hash": "196dcd99b406469c759f4764230b87f3"
+  },
+  "/Users/daniel/Developer/my-astro-agency-site/src/pages/index.astro": {
+    "mtime": 1788030125.6922305,
+    "ast_hash": "c15cd1477f461977de2239ce5291045c",
+    "semantic_hash": "c15cd1477f461977de2239ce5291045c"
+  },
+  "/Users/daniel/Developer/my-astro-agency-site/src/types.ts": {
+    "mtime": 1787869068.2275777,
+    "ast_hash": "eec6413a7a8789dbf87b24f83f0d5a7e",
+    "semantic_hash": "eec6413a7a8789dbf87b24f83f0d5a7e"
+  },
+  "/Users/daniel/Developer/my-astro-agency-site/tsconfig.json": {
+    "mtime": 1787843708.0,
+    "ast_hash": "1d3613ac08bdda17e2b82251613dbc21",
+    "semantic_hash": "1d3613ac08bdda17e2b82251613dbc21"
+  },
+  "/Users/daniel/Developer/my-astro-agency-site/AGENTS.md": {
+    "mtime": 1787863952.066536,
+    "ast_hash": "4d944a80d98bf8891d5b10081a86d3e1",
+    "semantic_hash": "4d944a80d98bf8891d5b10081a86d3e1"
+  },
+  "/Users/daniel/Developer/my-astro-agency-site/CLAUDE.md": {
+    "mtime": 1787863952.066536,
+    "ast_hash": "4d944a80d98bf8891d5b10081a86d3e1",
+    "semantic_hash": "4d944a80d98bf8891d5b10081a86d3e1"
+  },
+  "/Users/daniel/Developer/my-astro-agency-site/README.md": {
+    "mtime": 1787863952.066301,
+    "ast_hash": "de76967202948d4f70d11f4b3d9e7674",
+    "semantic_hash": "de76967202948d4f70d11f4b3d9e7674"
+  },
+  "/Users/daniel/Developer/my-astro-agency-site/public/favicon.svg": {
+    "mtime": 1787843708.0,
+    "ast_hash": "8c13f40658976ea1dfb8ba37a8be0e8d",
+    "semantic_hash": "8c13f40658976ea1dfb8ba37a8be0e8d"
+  },
+  "/Users/daniel/Developer/my-astro-agency-site/src/assets/astro.svg": {
+    "mtime": 1787843708.0,
+    "ast_hash": "d26c3520f1f016bad745392df8b5fae5",
+    "semantic_hash": "d26c3520f1f016bad745392df8b5fae5"
+  },
+  "/Users/daniel/Developer/my-astro-agency-site/src/assets/background.svg": {
+    "mtime": 1787843708.0,
+    "ast_hash": "c2eaad48507ad1ea41f586bd5c21858a",
+    "semantic_hash": "c2eaad48507ad1ea41f586bd5c21858a"
+  }
+}
